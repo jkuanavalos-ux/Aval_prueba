@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aval Centro de Estudios — Tu ingreso universitario</title>
+  <style>
+    :root {
+      --navy:      #0B1F3A;
+      --navy2:     #112748;
+      --navy3:     #1A3560;
+      --yellow:    #F5C400;
+      --yellow-lt: #FFD740;
+      --yellow-dk: #C49A00;
+      --blue:      #1D6FA4;
+      --blue-lt:   #3B9FD4;
+      --white:     #FFFFFF;
+      --text:      #E8EDF2;
+      --muted:     #8EA3BB;
+      --border:    rgba(245,196,0,0.18);
+      --border-b:  rgba(29,111,164,0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(11,31,58,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 66px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo-badge {
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 900; font-size: 1rem;
+      padding: 4px 12px; border-radius: 8px;
+      letter-spacing: 0.05em;
+    }
+    .nav-logo-text {
+      font-size: 0.85rem; color: var(--muted); font-weight: 500;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow); color: var(--navy);
+      font-weight: 700; font-size: 0.85rem;
+      padding: 8px 20px; border-radius: 8px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--yellow-lt); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 5% 50%, rgba(29,111,164,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 95% 30%, rgba(245,196,0,0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 50% 100%, rgba(11,31,58,0.8) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    /* Grid pattern overlay */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(245,196,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,196,0,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: flex; align-items: center; gap: 5%;
+      max-width: 1080px; width: 100%; position: relative; z-index: 1;
+    }
+
+    /* ── IG CARD ── */
+    .ig-card {
+      flex-shrink: 0; width: 275px;
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px 22px;
+      box-shadow: 0 0 60px rgba(245,196,0,0.08), 0 24px 64px rgba(0,0,0,0.5);
+    }
+    .ig-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .ig-avatar-wrap {
+      flex-shrink: 0; width: 70px; height: 70px; border-radius: 50%;
+      padding: 2.5px;
+      background: conic-gradient(var(--yellow), var(--blue-lt), var(--yellow));
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ig-avatar {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--navy2); display: block;
+    }
+    .ig-name-block { flex: 1; min-width: 0; }
+    .ig-handle { font-weight: 700; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ig-fullname { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .ig-badge {
+      display: inline-block; margin-top: 5px;
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.07em;
+      background: var(--yellow); color: var(--navy);
+      padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
+    }
+    .ig-stats {
+      display: flex; justify-content: space-around;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 12px 0; margin-bottom: 14px;
+    }
+    .ig-stat { text-align: center; }
+    .ig-stat-num {
+      font-weight: 900; font-size: 1rem; color: var(--yellow);
+    }
+    .ig-stat-lbl { font-size: 0.67rem; color: var(--muted); }
+    .ig-bio { font-size: 0.8rem; line-height: 1.55; margin-bottom: 14px; color: #ccc; font-style: italic; }
+    .ig-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 3px; border-radius: 8px; overflow: hidden;
+    }
+    .ig-grid img {
+      width: 100%; aspect-ratio: 1/1; object-fit: cover;
+      transition: opacity 0.2s;
+    }
+    .ig-grid img:hover { opacity: 0.75; }
+    .ig-footer {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 14px; font-size: 0.74rem; color: var(--muted);
+    }
+    .ig-footer svg { width: 14px; height: 14px; fill: var(--muted); }
+
+    /* ── HERO TEXT ── */
+    .hero-text { flex: 1; }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: inline-block;
+      width: 28px; height: 2px; background: var(--yellow);
+    }
+    .hero-name {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 900; line-height: 1.0; margin-bottom: 8px;
+    }
+    .hero-name .yellow { color: var(--yellow); }
+    .hero-tagline {
+      font-size: 1.1rem; font-weight: 600; color: var(--blue-lt);
+      margin-bottom: 18px;
+    }
+    .hero-desc {
+      font-size: 0.97rem; color: var(--muted); max-width: 440px;
+      line-height: 1.75; margin-bottom: 28px;
+    }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+    .pill {
+      padding: 5px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      border: 1px solid;
+    }
+    .pill-yellow { border-color: var(--yellow);   color: var(--yellow);   background: rgba(245,196,0,0.08); }
+    .pill-blue   { border-color: var(--blue-lt);  color: var(--blue-lt);  background: rgba(59,159,212,0.08); }
+    .pill-white  { border-color: #2a3f55;          color: #9ab;            background: rgba(255,255,255,0.03); }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 30px; border-radius: 10px; font-size: 0.95rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-yellow {
+      background: var(--yellow); color: var(--navy);
+      box-shadow: 0 4px 20px rgba(245,196,0,0.35);
+    }
+    .btn-yellow:hover { background: var(--yellow-lt); box-shadow: 0 6px 30px rgba(245,196,0,0.5); }
+    .btn-outline {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,196,0,0.2), rgba(29,111,164,0.2), transparent);
+      margin: 0 5%;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5%; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 10px;
+    }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 900; margin-bottom: 14px; }
+    .section-sub { font-size: 0.97rem; color: var(--muted); max-width: 560px; line-height: 1.75; margin-bottom: 50px; }
+
+    /* ── STATS BAR ── */
+    #stats { background: var(--yellow); padding: 0; }
+    .stats-row {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      max-width: 1080px; margin: 0 auto;
+    }
+    .stat-item {
+      flex: 1; min-width: 180px;
+      padding: 32px 20px; text-align: center;
+      border-right: 1px solid rgba(11,31,58,0.15);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-size: 2.4rem; font-weight: 900; color: var(--navy); line-height: 1; }
+    .stat-lbl { font-size: 0.82rem; color: var(--navy3); margin-top: 6px; font-weight: 600; }
+
+    /* ── CURSILLOS ── */
+    #cursillos { background: var(--navy); }
+    .cursillos-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px; max-width: 1000px;
+    }
+    .cursillo-card {
+      background: var(--navy2); border: 1px solid var(--border-b);
+      border-radius: 14px; padding: 26px 22px;
+      transition: all 0.25s; position: relative; overflow: hidden;
+    }
+    .cursillo-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--yellow), var(--blue-lt));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .cursillo-card:hover::before { transform: scaleX(1); }
+    .cursillo-card:hover {
+      border-color: rgba(245,196,0,0.3);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      transform: translateY(-3px);
+    }
+    .cursillo-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .cursillo-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--white); }
+    .cursillo-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+    .cursillo-badge {
+      display: inline-block; margin-top: 12px;
+      font-size: 0.7rem; font-weight: 700;
+      background: rgba(245,196,0,0.12); color: var(--yellow);
+      border: 1px solid rgba(245,196,0,0.25);
+      padding: 3px 10px; border-radius: 999px;
+    }
+
+    /* ── POR QUÉ AVAL ── */
+    #porque { background: var(--navy2); }
+    .porque-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px; max-width: 1000px;
+    }
+    .porque-card {
+      background: var(--navy3); border: 1px solid var(--border);
+      border-radius: 14px; padding: 26px 22px;
+    }
+    .porque-num {
+      font-size: 2.5rem; font-weight: 900; color: var(--yellow);
+      opacity: 0.25; line-height: 1; margin-bottom: 10px;
+    }
+    .porque-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .porque-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── GALERÍA ── */
+    #galeria { background: var(--navy); }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; max-width: 960px;
+    }
+    .gallery-item {
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border-b); position: relative;
+      aspect-ratio: 1/1;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,31,58,0.88) 0%, transparent 55%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 14px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span { font-size: 0.74rem; color: #ccd; line-height: 1.4; }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--navy2); text-align: center; }
+    .contacto-inner { max-width: 640px; margin: 0 auto; }
+    .contacto-inner .section-sub { margin: 0 auto 36px; }
+    .contact-cards {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .contact-card {
+      background: var(--navy3); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 26px;
+      text-decoration: none; color: var(--text);
+      transition: all 0.22s; min-width: 150px;
+    }
+    .contact-card:hover {
+      border-color: var(--yellow);
+      box-shadow: 0 0 24px rgba(245,196,0,0.12);
+      transform: translateY(-3px);
+    }
+    .contact-card-icon { font-size: 1.6rem; margin-bottom: 8px; }
+    .contact-card-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .contact-card-value { font-size: 0.88rem; font-weight: 700; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060F1C;
+      border-top: 1px solid var(--border);
+      padding: 28px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    footer p { font-size: 0.8rem; color: var(--muted); }
+    .footer-brand { font-weight: 900; color: var(--yellow); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      .hero-inner { flex-direction: column; gap: 40px; }
+      .ig-card { width: 100%; max-width: 320px; align-self: center; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      nav .nav-links, nav .nav-cta { display: none; }
+      .stats-row { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(11,31,58,0.15); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-badge">AVAL</span>
+    <span class="nav-logo-text">Centro de Estudios</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#cursillos">Cursillos</a></li>
+    <li><a href="#porque">Por qué AVAL</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="nav-cta" href="#contacto">Inscribirme</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <!-- Instagram Card -->
+    <div class="ig-card">
+      <div class="ig-top">
+        <div class="ig-avatar-wrap">
+          <img class="ig-avatar" src="assets/profile.jpg" alt="Aval Centro de Estudios"
+               onerror="this.src='https://ui-avatars.com/api/?name=AC&background=F5C400&color=0B1F3A&size=128'" />
+        </div>
+        <div class="ig-name-block">
+          <div class="ig-handle">centrodeestudiosaval</div>
+          <div class="ig-fullname">Aval Centro de Estudios</div>
+          <span class="ig-badge">Académico</span>
+        </div>
+      </div>
+      <div class="ig-stats">
+        <div class="ig-stat">
+          <div class="ig-stat-num">545</div>
+          <div class="ig-stat-lbl">posts</div>
+        </div>
+        <div class="ig-stat">
+          <div class="ig-stat-num">7.4K</div>
+          <div class="ig-stat-lbl">seguidores</div>
+        </div>
+        <div class="ig-stat">
+          <div class="ig-stat-num">1.9K</div>
+          <div class="ig-stat-lbl">seguidos</div>
+        </div>
+      </div>
+      <div class="ig-bio">"Tu mejor compañero para el ingreso universitario"</div>
+      <div class="ig-grid">
+        <img src="assets/post1.jpg" alt="" onerror="this.style.background='#112748'" />
+        <img src="assets/post2.jpg" alt="" onerror="this.style.background='#112748'" />
+        <img src="assets/post3.jpg" alt="" onerror="this.style.background='#112748'" />
+        <img src="assets/post4.jpg" alt="" onerror="this.style.background='#112748'" />
+        <img src="assets/post5.jpg" alt="" onerror="this.style.background='#112748'" />
+        <img src="assets/post6.jpg" alt="" onerror="this.style.background='#112748'" />
+      </div>
+      <div class="ig-footer">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </div>
+    </div>
+
+    <!-- Hero Text -->
+    <div class="hero-text">
+      <div class="hero-eyebrow">Ciudad del Este · Paraguay</div>
+      <h1 class="hero-name">
+        <span class="yellow">AVAL</span><br/>Centro de<br/>Estudios
+      </h1>
+      <p class="hero-tagline">Tu mejor compañero para el ingreso universitario</p>
+      <p class="hero-desc">
+        El cursillo con mayor cantidad de ingresantes de la región y el que más
+        postulantes a becas aprueba en el país. Preparate con los expertos y
+        asegurá tu lugar en la universidad.
+      </p>
+      <div class="hero-pills">
+        <span class="pill pill-yellow">🏆 #1 en ingresos</span>
+        <span class="pill pill-blue">📍 km 8 Plaza City</span>
+        <span class="pill pill-white">🌐 Online y presencial</span>
+        <span class="pill pill-yellow">🎓 +250 becados</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-yellow" href="#contacto">Inscribirme ahora</a>
+        <a class="btn btn-outline" href="https://instagram.com/centrodeestudiosaval" target="_blank" rel="noopener">Ver Instagram</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section id="stats">
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-num">+250</div>
+      <div class="stat-lbl">Alumnos becados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">85%</div>
+      <div class="stat-lbl">Ingresantes son alumnos AVAL</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7.4K</div>
+      <div class="stat-lbl">Seguidores en Instagram</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">#1</div>
+      <div class="stat-lbl">Cursillo de la región</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CURSILLOS -->
+<section id="cursillos">
+  <div class="section-label">Oferta académica</div>
+  <h2 class="section-title">Nuestros Cursillos</h2>
+  <p class="section-sub">
+    Preparación específica para cada carrera. Métodos únicos que optimizan
+    tu objetivo y maximizan tus chances de ingreso.
+  </p>
+  <div class="cursillos-grid">
+    <div class="cursillo-card">
+      <div class="cursillo-icon">⚕️</div>
+      <h3>Cursillo Medicina</h3>
+      <p>Preparación intensiva para ingresar a Medicina en la UNE. Anatomía, Biología y todo lo que el examen exige.</p>
+      <span class="cursillo-badge">Presencial + Online</span>
+    </div>
+    <div class="cursillo-card">
+      <div class="cursillo-icon">⚙️</div>
+      <h3>Cursillo Politécnica</h3>
+      <p>Ingeniería Eléctrica, Civil, en Sistemas, Agronómica y Ambiental. El cursillo con más ingresantes a la Poli.</p>
+      <span class="cursillo-badge">Presencial + Online</span>
+    </div>
+    <div class="cursillo-card">
+      <div class="cursillo-icon">🏛️</div>
+      <h3>Cursillo Arquitectura</h3>
+      <p>El 85% de los ingresantes a Arquitectura son alumnos de AVAL. Prueba de velocidad, geometría y más.</p>
+      <span class="cursillo-badge">Presencial + Online</span>
+    </div>
+    <div class="cursillo-card">
+      <div class="cursillo-icon">📊</div>
+      <h3>Cursillo Económicas</h3>
+      <p>Administración, Contabilidad y Economía. Preparación completa para las facultades económicas.</p>
+      <span class="cursillo-badge">Presencial + Online</span>
+    </div>
+    <div class="cursillo-card">
+      <div class="cursillo-icon">🏅</div>
+      <h3>Cursillo Becas</h3>
+      <p>El que más postulantes a becas aprueba en el país. Más de 250 alumnos becados avalan nuestro método.</p>
+      <span class="cursillo-badge">Becas Py · UPTP</span>
+    </div>
+    <div class="cursillo-card">
+      <div class="cursillo-icon">📚</div>
+      <h3>Pre-cursillo AVAL</h3>
+      <p>Empezá a prepararte desde el colegio. Adelantá contenidos y llegá al cursillo con ventaja sobre el resto.</p>
+      <span class="cursillo-badge">Desde el cole</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- POR QUÉ AVAL -->
+<section id="porque">
+  <div class="section-label">Nuestra diferencia</div>
+  <h2 class="section-title">¿Por qué elegir AVAL?</h2>
+  <p class="section-sub">No todos los cursillos son iguales. Estos son los motivos por los que nuestros alumnos ingresan.</p>
+  <div class="porque-grid">
+    <div class="porque-card">
+      <div class="porque-num">01</div>
+      <h3>Mayor tasa de ingresantes</h3>
+      <p>Somos el cursillo con mayor cantidad de ingresantes de toda la región, año tras año.</p>
+    </div>
+    <div class="porque-card">
+      <div class="porque-num">02</div>
+      <h3>Sistema único de preparación</h3>
+      <p>Un método propio que optimiza tu tiempo y potencia tu rendimiento en el examen de ingreso.</p>
+    </div>
+    <div class="porque-card">
+      <div class="porque-num">03</div>
+      <h3>Becas: los mejores resultados del país</h3>
+      <p>Más alumnos nuestros aprueban el examen de becas que de cualquier otro cursillo del Paraguay.</p>
+    </div>
+    <div class="porque-card">
+      <div class="porque-num">04</div>
+      <h3>Online y presencial</h3>
+      <p>Studiá como preferís. Modalidad flexible para que ninguna distancia sea excusa para prepararte.</p>
+    </div>
+    <div class="porque-card">
+      <div class="porque-num">05</div>
+      <h3>Motivación real</h3>
+      <p>Generamos el ambiente que te empuja a dar el 100%. Nuestros alumnos lo sienten desde el primer día.</p>
+    </div>
+    <div class="porque-card">
+      <div class="porque-num">06</div>
+      <h3>Experiencia y trayectoria</h3>
+      <p>Años formando profesionales en la región. Una institución que conoce el examen por dentro.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-label">Instagram</div>
+  <h2 class="section-title">Galería</h2>
+  <p class="section-sub">Lo más reciente de @centrodeestudiosaval en Instagram.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="assets/post1.jpg" alt="" onerror="this.parentElement.style.background='#112748'" />
+      <div class="gallery-overlay"><span>Inscribite a la UNE 🎓</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post2.jpg" alt="" onerror="this.parentElement.style.background='#112748'" />
+      <div class="gallery-overlay"><span>Trivia de Anato y Biología 🧬</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post3.jpg" alt="" onerror="this.parentElement.style.background='#112748'" />
+      <div class="gallery-overlay"><span>Pre-cursillo AVAL 📚</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post4.jpg" alt="" onerror="this.parentElement.style.background='#112748'" />
+      <div class="gallery-overlay"><span>Materias del Pre-cursillo</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post5.jpg" alt="" onerror="this.parentElement.style.background='#112748'" />
+      <div class="gallery-overlay"><span>Pre-cursillo 2026 🔥</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post6.jpg" alt="" onerror="this.parentElement.style.background='#112748'" />
+      <div class="gallery-overlay"><span>Pre-cursillo vs Cursillo</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post7.jpg" alt="" onerror="this.parentElement.style.background='#112748'" />
+      <div class="gallery-overlay"><span>+250 alumnos becados 🏆</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post8.jpg" alt="" onerror="this.parentElement.style.background='#112748'" />
+      <div class="gallery-overlay"><span>AVAL desde adentro 💪</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="assets/post9.jpg" alt="" onerror="this.parentElement.style.background='#112748'" />
+      <div class="gallery-overlay"><span>¿Terminás el colegio? 📖</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-inner">
+    <div class="section-label">Contacto</div>
+    <h2 class="section-title">¿Listo para ingresar?</h2>
+    <p class="section-sub">
+      Asegurá tu lugar en el cursillo. Cupos limitados — no esperes
+      hasta último momento.
+    </p>
+    <div class="contact-cards">
+      <a class="contact-card" href="tel:0983523937">
+        <div class="contact-card-icon">📲</div>
+        <div class="contact-card-label">Teléfono / WhatsApp</div>
+        <div class="contact-card-value">0983 523 937</div>
+      </a>
+      <a class="contact-card" href="https://instagram.com/centrodeestudiosaval" target="_blank" rel="noopener">
+        <div class="contact-card-icon">📸</div>
+        <div class="contact-card-label">Instagram</div>
+        <div class="contact-card-value">@centrodeestudiosaval</div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-label">Ubicación</div>
+        <div class="contact-card-value">km 8 Plaza City, CDE</div>
+      </div>
+    </div>
+    <a class="btn btn-yellow" href="#">Quiero inscribirme</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span class="footer-brand">AVAL Centro de Estudios</span></p>
+  <p style="font-size:0.76rem; color:var(--muted);">@centrodeestudiosaval · km 8 Plaza City, Ciudad del Este · 0983 523 937</p>
+</footer>
+
+</body>
+</html>
